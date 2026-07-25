@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Terminal - Access Granted</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #030303;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+            color: #00ff66;
+            position: relative;
+        }
+
+        /* Matrix Background */
+        #matrix-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.2;
+        }
+
+        /* Terminal Window */
+        .terminal {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 650px;
+            background: rgba(0, 15, 5, 0.85);
+            border: 2px solid #00ff66;
+            box-shadow: 0 0 25px rgba(0, 255, 102, 0.4);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: left;
+        }
+
+        .terminal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #00ff66;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #00cc52;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .btn-red { background: #ff5f56; }
+        .btn-yellow { background: #ffbd2e; }
+        .btn-green { background: #27c93f; }
+
+        .terminal-body {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            min-height: 200px;
+            white-space: pre-wrap;
+        }
+
+        .hidden-message {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 71, 87, 0.15);
+            border: 1px dashed #ff4757;
+            border-radius: 6px;
+            color: #ff6b81;
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .hidden-message h2 {
+            margin-bottom: 10px;
+            color: #ff4757;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 18px;
+            background: #00ff66;
+            animation: blink 0.8s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Matrix Background -->
+    <canvas id="matrix-canvas"></canvas>
+
+    <!-- Terminal Box -->
+    <div class="terminal">
+        <div class="terminal-header">
+            <span>root@nayem-sec-system:~#</span>
+            <div class="buttons">
+                <div class="btn btn-red"></div>
+                <div class="btn btn-yellow"></div>
+                <div class="btn btn-green"></div>
+            </div>
+        </div>
+        <div class="terminal-body" id="terminalText"></div><span class="cursor" id="cursor"></span>
+
+        <!-- Secret Popup inside terminal -->
+        <div class="hidden-message" id="secretBox">
+            <h2>ACCESS GRANTED: SPECIAL SMILE DETECTED ❤️</h2>
+            <p>Target: Fihuuuuuu Bhabi<br>
+            Status: You are the coolest and sweetest bhabi in the world!<br>
+            Stay happy and keep smiling always. ✨</p>
+            <p style="margin-top: 10px; font-weight: bold; color: #ff4757;">— Hack initiated by Your Cute Debor (NAYEM)</p>
+        </div>
+    </div>
+
+    <script>
+        // Matrix Rain
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.height = window.innerHeight;
+        canvas.width = window.innerWidth;
+        const letters = '01SECURITYBYPASSNAYEMFIHUUU❤️';
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+        for (let x = 0; x < columns; x++) drops[x] = 1;
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#00ff66';
+            ctx.font = fontSize + 'px monospace';
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters.charAt(Math.floor(Math.random() * letters.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 35);
+
+        // Hacking Typing Effect
+        const textToType = 
+`Initializing secure connection...
+Connecting to target: Fihuuuuuu's Heart...
+Bypassing security protocols... [OK]
+Scanning mood status... [100% Happiness Required]
+Decrypting hidden affection package...`;
+
+        let index = 0;
+        const terminalEl = document.getElementById('terminalText');
+        const cursorEl = document.getElementById('cursor');
+        const secretBox = document.getElementById('secretBox');
+
+        function typeWriter() {
+            if (index < textToType.length) {
+                terminalEl.innerHTML += textToType.charAt(index);
+                index++;
+                setTimeout(typeWritter, 40);
+            } else {
+                cursorEl.style.display = 'none';
+                setTimeout(() => {
+                    secretBox.style.display = 'block';
+                }, 800);
+            }
+        }
+
+        window.onload = () => {
+            setTimeout(typeWritter, 1000);
+        };
+    </script>
+</body>
+</html>
